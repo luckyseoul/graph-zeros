@@ -1,0 +1,31 @@
+Theorem 6, 4 <= n <= 10 (exact arithmetic)
+  n= 4 trees=  2 R=   5  W matches=True  (-1)^deg W(-R)<0=True  Lipschitz<linear=True  others inside |z|<R: 1/1
+  n= 5 trees=  3 R=   4  W matches=True  (-1)^deg W(-R)<0=True  Lipschitz<linear=True  others inside |z|<R: 2/2
+  n= 6 trees=  6 R=   4  W matches=True  (-1)^deg W(-R)<0=True  Lipschitz<linear=True  others inside |z|<R: 5/5
+  n= 7 trees= 11 R= 9/2  W matches=True  (-1)^deg W(-R)<0=True  Lipschitz<linear=True  others inside |z|<R: 10/10
+  n= 8 trees= 23 R=21/4  W matches=True  (-1)^deg W(-R)<0=True  Lipschitz<linear=True  others inside |z|<R: 22/22
+  n= 9 trees= 47 R=   7  W matches=True  (-1)^deg W(-R)<0=True  Lipschitz<linear=True  others inside |z|<R: 46/46
+  n=10 trees=106 R=   9  W matches=True  (-1)^deg W(-R)<0=True  Lipschitz<linear=True  others inside |z|<R: 105/105
+  trees checked for 4<=n<=10: 198
+Formula (1), joins J_{m,w,H}, every vertex subset tested
+  joins: 24, subsets tested: 150,240, all match: True
+Formula (2), combs T_{m,w,H}
+  combs: 59, all match: True
+Extended (floating point): unique maximizer for every tree through 16 vertices
+  n= 2 trees=    1 max=1.000000 expected maximizer=True gap=inf
+  n= 3 trees=    1 max=0.577350 expected maximizer=True gap=inf
+  n= 4 trees=    2 max=5.278040 expected maximizer=True gap=4.8698
+  n= 5 trees=    3 max=4.465191 expected maximizer=True gap=1.6556
+  n= 6 trees=    6 max=4.579133 expected maximizer=True gap=1.0520
+  n= 7 trees=   11 max=4.903510 expected maximizer=True gap=0.6396
+  n= 8 trees=   23 max=5.305533 expected maximizer=True gap=0.3047
+  n= 9 trees=   47 max=7.115813 expected maximizer=True gap=1.3719
+  n=10 trees=  106 max=9.251493 expected maximizer=True gap=3.0496
+  n=11 trees=  235 max=11.158756 expected maximizer=True gap=3.7913
+  n=12 trees=  551 max=12.989722 expected maximizer=True gap=4.1446
+  n=13 trees= 1301 max=14.782763 expected maximizer=True gap=4.5226
+  n=14 trees= 3159 max=16.553566 expected maximizer=True gap=4.9100
+  n=15 trees= 7741 max=18.310011 expected maximizer=True gap=5.3018
+  n=16 trees=19320 max=20.056575 expected maximizer=True gap=5.6961
+  counting lemma and maximizer hold: True
+ALL CHECKS PASSED

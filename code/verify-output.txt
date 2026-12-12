@@ -1,0 +1,14 @@
+Theorem 6, 4 <= n <= 10 (exact arithmetic)
+  n= 4 trees=  2 R=   5  W matches=True  (-1)^deg W(-R)<0=True  Lipschitz<linear=True  others inside |z|<R: 1/1
+  n= 5 trees=  3 R=   4  W matches=True  (-1)^deg W(-R)<0=True  Lipschitz<linear=True  others inside |z|<R: 2/2
+  n= 6 trees=  6 R=   4  W matches=True  (-1)^deg W(-R)<0=True  Lipschitz<linear=True  others inside |z|<R: 5/5
+  n= 7 trees= 11 R= 9/2  W matches=True  (-1)^deg W(-R)<0=True  Lipschitz<linear=True  others inside |z|<R: 10/10
+  n= 8 trees= 23 R=21/4  W matches=True  (-1)^deg W(-R)<0=True  Lipschitz<linear=True  others inside |z|<R: 22/22
+  n= 9 trees= 47 R=   7  W matches=True  (-1)^deg W(-R)<0=True  Lipschitz<linear=True  others inside |z|<R: 46/46
+  n=10 trees=106 R=   9  W matches=True  (-1)^deg W(-R)<0=True  Lipschitz<linear=True  others inside |z|<R: 105/105
+  trees checked for 4<=n<=10: 198
+Formula (1), joins J_{m,w,H}, every vertex subset tested
+  joins: 24, subsets tested: 150,240, all match: True
+Formula (2), combs T_{m,w,H}
+  combs: 59, all match: True
+ALL CHECKS PASSED

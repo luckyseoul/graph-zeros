@@ -1,0 +1,435 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[letterpaper,left=0.88in,right=0.88in,top=0.9in,bottom=0.85in,headsep=0.3in,footskip=0.45in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{xcolor}
+\usepackage[most]{tcolorbox}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{booktabs,array}
+\usepackage{tikz}
+\usepackage{xurl}
+\usepackage{caption}
+\definecolor{navy}{HTML}{103449}
+\definecolor{teal}{HTML}{006862}
+\definecolor{boxbg}{HTML}{EAF6F3}
+\definecolor{rust}{HTML}{A24920}
+\definecolor{pale}{HTML}{B8CFD3}
+\definecolor{slate}{HTML}{496779}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=teal,urlcolor=teal]{hyperref}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.42em}
+\linespread{0.985}
+
+\titleformat{\section}{\color{navy}\sffamily\LARGE\bfseries}{\thesection}{0.5em}{}
+\titlespacing*{\section}{0pt}{0.2em}{0.6em}
+\newcommand{\head}[1]{\par\vspace{0.35em}{\color{navy}\sffamily\bfseries #1}\par\vspace{-0.15em}}
+\newcommand{\lab}[1]{\textcolor{teal}{\textbf{#1}}\enspace}
+\newcommand{\figcap}[2]{{\small\textcolor{teal}{\textbf{Figure #1.}} \textcolor{navy}{#2}\par}}
+
+\newtcolorbox{thm}{colback=boxbg,colframe=boxbg,boxrule=0pt,arc=0pt,
+  left=10pt,right=10pt,top=6pt,bottom=6pt,before skip=0.7em,after skip=0.7em}
+
+\newcommand{\runpart}{Acyclic and general position sets}
+\setlength{\headheight}{15pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily\textcolor{navy}{\textbf{Graph polynomials}\quad\runpart}}
+\fancyhead[R]{\small\sffamily\textcolor{slate}{Research draft\quad 12 December 2026}}
+\fancyfoot[L]{\small\sffamily\textcolor{slate}{Nicholas Perry}}
+\fancyfoot[R]{\small\sffamily\textcolor{navy}{\thepage}}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{pale}\leaders\hrule height 0.4pt\hfill}}
+
+\newcommand{\Log}{\operatorname{Log}}
+\newcommand{\Q}{\mathcal{Q}}
+\DeclareMathOperator{\re}{Re}
+\DeclareMathOperator{\im}{Im}
+\renewcommand{\Re}{\re}
+\renewcommand{\Im}{\im}
+
+% tikz styles
+\tikzset{
+  tv/.style={circle,fill=teal,inner sep=0pt,minimum size=4.2pt},
+  ov/.style={circle,fill=rust,inner sep=0pt,minimum size=4.6pt},
+  nv/.style={circle,fill=navy,inner sep=0pt,minimum size=3.6pt},
+  zp/.style={circle,fill=teal,inner sep=0pt,minimum size=2.6pt},
+  zo/.style={circle,fill=rust,inner sep=0pt,minimum size=2.6pt},
+  ax/.style={pale,line width=0.4pt},
+  lim/.style={navy!80,dashed,line width=0.5pt},
+}
+
+\begin{document}
+
+{\color{navy}\sffamily\bfseries\fontsize{24}{28}\selectfont Density and Extremal Bounds for\\ Zeros of Graph Polynomials\par}
+\vspace{0.6em}
+Nicholas Perry\qquad\href{https://orcid.org/0009-0006-4412-4445}{ORCID 0009-0006-4412-4445}\hfill Independent researcher, Council Bluffs, Iowa
+\vspace{0.3em}
+
+\lab{Abstract.}The general position roots of trees of maximum degree three are dense in the complex plane, and their real roots have closure $(-\infty,0]$. The same holds for the acyclic roots of graphs of diameter two, which He~\cite{he} proved independently with the same joins of cliques; our sector lemma recovers that case with an explicit error term. At fixed order $n$, both polynomials avoid the open disk of radius $\binom n2^{-1/2}$ about zero. We characterize equality and determine how the number of admissible triples controls the distance to this disk. Finally, among trees with $n\ge 9$ vertices, the unique maximizer of the largest general position root modulus is a double comet with two leaves at each end.
+
+\head{Two ways to count vertex sets}
+All graphs are finite and simple. For a graph $G$, let $A_G(z)$ count vertex sets inducing forests. For connected $G$, let $\Psi_G(z)$ count sets in \emph{general position}, meaning that no three of their vertices lie on a common shortest path in $G$. In both polynomials a set $S$ contributes $z^{|S|}$, including $1$ for the empty set. We call a zero of either polynomial a root of the corresponding type.
+
+For the general position polynomial of Ir\v{s}i\v{c} et al.~\cite{iksr}, Rather \cite[\S8, item 4]{rather} raised the problem of locating and bounding its zeros. For acyclic polynomials, Barton, Brown and Pike \cite[p.~178, Question 3.6]{bbp} asked if any open region avoids acyclic roots and requested the closures of the complex and real roots.
+
+\begin{thm}
+\lab{Theorem 1 (density).}Take either of the following classes.\\[2pt]
+\textbf{A.}\enspace Acyclic polynomials of connected trivially perfect graphs of diameter two.\\[1pt]
+\textbf{B.}\enspace General position polynomials of trees of maximum degree three.\\[3pt]
+In each class the closure of the roots is $\mathbb{C}$, and the closure of the real roots is $(-\infty,0]$. Class~A is due independently to He~\cite{he}.
+\end{thm}
+
+\vspace{-0.3em}\begin{center}
+\newcommand{\panel}[2]{%
+\begin{tikzpicture}[x=0.9cm,y=0.9cm]
+\draw[ax] (-1.75,0) -- (0.7,0); \draw[ax] (0,-1.15) -- (0,1.15);
+\draw[lim] (-0.5,0) circle (1);
+#1
+\node[zo] at (0,0) {};
+\node[below] at (-0.5,-1.15) {\small $m=#2$};
+\end{tikzpicture}}
+\panel{\input{figures/comb10.tex}}{10}\hspace{1.2cm}%
+\panel{\input{figures/comb22.tex}}{22}\hspace{1.2cm}%
+\panel{\input{figures/comb50.tex}}{50}
+\end{center}
+\vspace{-0.8em}
+\figcap{1}{Zeros of the combs in \S1, with $m$ teeth of length two and a handle of length $2^{m-1}$. The teal points approach the circle $|1+2z|=2$. Two zeros approach the origin and overlap in orange. The axes and scale are fixed across panels.}
+
+Class~A was obtained independently by He~\cite{he}, who used the same joins and answered all three parts of Question~3.6. Lemma~2 recovers it with an explicit error term. Class~B addresses Rather's question for trees. Theorems 3--6 concern general position roots and bounds at fixed order, which \cite{he} does not treat. The separate problem of characterizing graphs with only real general position roots is treated in~\cite{tru}.
+
+\enlargethispage{2\baselineskip}
+\head{Plan of the proof}
+In Part~I, a large clique and a long path play the same role. Each contributes a quadratic term that balances a large power near a prescribed circle. Part~II accounts for every root in the two constructions and determines the largest general position root modulus for trees of each order.
+
+%=====================================================================
+\clearpage
+\renewcommand{\runpart}{Part I\quad Density}
+\section{The two constructions}
+Fix integers $m\ge2$, $w\ge2$ and $H\ge1$. In each construction we repeat a small graph $m$ times and vary a further set of $H$ vertices. Write $q=1+wz$. The factor $q$ records the choice of at most one vertex from a set of size $w$.
+
+\head{A central clique and disjoint outer cliques}
+Let $J=J_{m,w,H}$ be the join of $K_H$ and $m$ disjoint copies of $K_w$. In other words, each central vertex is adjacent to all other vertices. Two vertices in different outer cliques are at distance two. Neither an induced four-vertex path nor an induced four-cycle can contain a universal vertex or occur inside a disjoint union of cliques. Thus $J$ is trivially perfect.
+
+\begin{center}
+\begin{tikzpicture}[x=0.68cm,y=0.68cm]
+\foreach \i/\x in {1/0,2/1,3/1.7,4/2.7,5/3.4,6/4.4} \coordinate (b\i) at (\x,0);
+\coordinate (t1) at (1.7,1.7); \coordinate (t2) at (2.7,1.7);
+\foreach \t in {t1,t2} \foreach \i in {1,...,6} \draw[pale,line width=0.6pt] (\t) -- (b\i);
+\draw[teal,line width=1.2pt] (b1)--(b2) (b3)--(b4) (b5)--(b6);
+\draw[rust,line width=1.2pt] (t1)--(t2);
+\foreach \i in {1,...,6} \node[tv] at (b\i) {};
+\node[ov] at (t1) {}; \node[ov] at (t2) {};
+\node[anchor=west,align=left] at (5.6,0.85) {{\small\sffamily\color{navy}Three pairs and two universal vertices}\\[-1pt]
+{\small\color{slate}$m=3,\ w=2,\ H=2$}\\[-1pt]{\small\color{slate}$A_J=(1+z)^6+2z(1+2z)^3+z^2$}};
+\end{tikzpicture}
+\end{center}
+
+Put $a=(w-1)/(2w)$ and $P(q)=aq^2+q/w+a=1+wz+\binom w2z^2$. The join formula of Barton, Brown and Pike \cite[Theorem 1.3]{bbp} specializes to
+\begin{equation}
+\boxed{A_J(z)=P(q)^m+Hz\,q^m+\tbinom H2z^2.}
+\end{equation}
+Indeed, without a central vertex we may choose at most two vertices per outer clique. With one central vertex we may choose at most one per outer clique. Two central vertices preclude any further choice, and three form a triangle.
+
+\head{A comb with a long handle}
+Start with a path on $m$ vertices. At each vertex attach a tooth consisting of a path of $w$ new vertices. Extend the original path by $H$ more vertices at one end to form the handle. This tree $T=T_{m,w,H}$ has maximum degree three. Put $y=w+1$ and $N=my+H$.
+
+\begin{center}
+\begin{tikzpicture}[x=0.62cm,y=0.62cm]
+\draw[navy,line width=0.9pt] (-6,0) -- (5,0);
+\foreach \x in {0,...,5} \draw[navy,line width=0.9pt] (\x,0) -- (\x,1.4);
+\foreach \x in {-6,...,-1} \node[ov] at (\x,0) {};
+\foreach \x in {0,...,5} {\node[tv] at (\x,0) {}; \node[tv] at (\x,0.7) {}; \node[tv] at (\x,1.4) {};}
+\node[rust] at (-3.5,0.55) {\small\sffamily Handle};
+\node[anchor=west,align=left] at (5.7,0.9) {{\small\sffamily\color{navy}Six teeth, each two edges long}\\[-1pt]{\small\color{slate}$m=6,\ w=2,\ H=6$}};
+\end{tikzpicture}
+\end{center}
+
+A tooth and its base form a block of size $y$. The handle forms a separate block. Then
+\begin{equation}
+\begin{aligned}
+\Psi_T(z)&=1+Nz+\Bigl[m\tbinom y2+\tbinom H2\Bigr]z^2\\
+&\quad+\frac{Hy}{w}z(q^m-1)+\frac{y^2}{w^2}(q^m-1-mwz).
+\end{aligned}
+\end{equation}
+In one block we may take at most two vertices. If several blocks are occupied, each extreme block supplies exactly one vertex. Two in such a block would put one on the path from the other to the opposite extreme. An intervening base lies on the path between the extremes, so each intervening tooth may supply at most one vertex, off the spine. These choices suffice because every selected vertex is a leaf of the minimal subtree spanning the selection.
+
+For a handle and a tooth as extremes this gives $Hyz^2\sum_{i=0}^{m-1}q^i$. Two extreme teeth give $y^2z^2\sum_{i=0}^{m-2}(m-1-i)q^i$. Summing yields the last two terms of (2).
+
+%=====================================================================
+\clearpage
+\section{Locating the roots}
+Zeros of sums of large powers often accumulate where two dominant terms have equal modulus. This principle underlies the Beraha--Kahane--Weiss theorem \cite{bkw} and Sokal's treatment of chromatic roots \cite[Theorem 1.5]{sokal}. Here the graph size involves an integer part. We give a local argument that also controls the error and the real roots.
+
+\head{A common estimate}
+Fix $\rho>1$. For a positive integer $p$ let $\Q_p=\{Q:Q^p=-\rho^p\}$. Thus these $p$ points are equally spaced on $|s|=\rho$.
+
+\begin{thm}
+\lab{Lemma 2.}Let $c,d$ be holomorphic and nonzero near $|s|=\rho$, with $c/d$ avoiding $(-\infty,0]$. Suppose $F_p$ is holomorphic there and, for every fixed $M>0$, satisfies
+\[
+F_p(s)=c(s)+d(s)(s/\rho)^p+O_M(p^{-1})\quad\text{when}\quad |\log(|s|/\rho)|\le M/p.
+\]
+Put $u=\Log(c/d)$ using the principal branch. For every sufficiently large $p$ and each $Q\in\Q_p$ there is a simple zero
+\begin{equation}
+s_Q=Q\exp\bigl(u(Q)/p\bigr)+O(p^{-2}),
+\end{equation}
+uniformly in $Q$. These zeros are distinct. If $F_p,c,d$ commute with conjugation, then $s_Q$ is real exactly when $Q$ is real.
+\end{thm}
+
+\lab{Proof.}By compactness choose $0<\delta<1$ with $|\Im u(Q)|+\delta<\pi$ on the circle. Substitute $s=Q\exp((u(Q)+t)/p)$ for $|t|\le\delta$. The hypothesis applies with $M=\max|u|+1$. Since $(s/\rho)^p=-e^{u(Q)+t}$ and $s=Q+O(1/p)$,
+\[
+F_p(s)=c(Q)(1-e^t)+O(1/p).
+\]
+On $|t|=\delta$ the main term is bounded away from zero uniformly. Rouch\'e's theorem gives one zero counted with multiplicity. There $|1-e^t|=O(1/p)$, so $t=O(1/p)$ and (3) follows. The exponential maps are injective on these disks. Their images lie in disjoint sectors $|\arg(s/Q)|<\pi/p$. Conjugation permutes the disks, and only the one at $Q=-\rho$, when present, meets the real axis.\hfill$\square$
+
+\head{Proof of Theorem 1}
+Set $p=m-1$, $H=\lfloor\rho^p\rfloor$ and $z=Z(s)=(s-1)/w$, so $q=s$. For $|s|>1$ we have $|P(s)|<|s|^2$ since its coefficients are positive and sum to one. On the band of Lemma~2, $|P(s)|/\rho^2$ is therefore bounded strictly below one for large $p$. Also $s^m/H=s(s/\rho)^p(1+O(\rho^{-p}))$. Equations (1) and (2) give
+\begin{equation}
+\frac{F(Z(s))}{H^2}=\frac{Z(s)^2}{2}+\lambda Z(s)s(s/\rho)^p+O_M(p^{-1}),\qquad
+\lambda=\begin{cases}1 & F=A_J,\\ y/w & F=\Psi_T.\end{cases}
+\end{equation}
+Indeed the discarded comb terms are $O_M(m/H)$, and $P(s)^m/H^2$ decays exponentially. The ratio $c/d=(1-1/s)/(2w\lambda)$ has positive real part. Lemma~2 places a zero within $O(1/p)$ of every $Z(Q)$.
+
+Given $\zeta\ne0$, choose an integer $w\ge2$ so large that $\rho=|1+w\zeta|>1$. Some $Q\in\Q_p$ lies within $\pi\rho/p$ of $1+w\zeta$, so the corresponding zero approaches $\zeta$. If $\zeta<0$, choose $1+w\zeta<-1$ and odd $p$. Then $Q=-\rho$ gives a real zero converging to $\zeta$. So every nonzero complex number is a limit of roots and every negative real number is a limit of real roots. A closure is closed, so both closures also contain $0$, the limit of the negative reals. Positive coefficients exclude nonnegative real roots.\hfill$\square$
+
+%=====================================================================
+\clearpage
+\renewcommand{\runpart}{Part II\quad Extremal bounds and root distribution}
+\section{A sharp disk about the origin}
+How can a dense union of root sets coexist with a disk free of zeros at each fixed order? In both constructions every pair is admissible, and every subset of an admissible set is admissible. These two facts determine the largest disk that works for all such families.
+
+\begin{thm}
+\lab{Theorem 3 (inner radius).}Let $\mathcal F$ be a family on $n\ge2$ elements closed under taking subsets and containing every pair. Write $F(z)=\sum_{S\in\mathcal F}z^{|S|}=\sum_k a_kz^k$. Then
+\[
+F(z)=0\quad\Longrightarrow\quad |z|\ge r_n=\binom n2^{-1/2}.
+\]
+Equality occurs if and only if $a_3=0$. For $A_G$ with $n\ge3$ the extremizers are the complete graphs. For $\Psi_G$ they are the paths and the four-cycle.
+\end{thm}
+
+\lab{Proof.}Put $b=nr_n$, $b_k=a_kr_n^k$. The scaled polynomial is
+\[
+F(r_nu)=1+bu+u^2+\sum_{k\ge3}b_ku^k.
+\]
+If $a_3=0$, the quadratic has both roots on the unit circle, including a double root for $n=2$. Otherwise $n\ge3$ and $\sqrt2<b<2$. Every admissible $(k+1)$-set contains $k+1$ admissible $k$-sets. Counting inclusions gives
+\begin{equation}
+(k+1)b_{k+1}\le(n-k)r_nb_k\le\sqrt2\,b_k\qquad(2\le k\le n).
+\end{equation}
+In particular $b+b_3\le(4n-2)r_n/3\le10/(3\sqrt3)<2$, where the maximum occurs at $n=3$. For $0<s\le1$ the alternating tail at $u=-s$ has decreasing absolute values. Hence $F(-r_ns)\ge s(2-b-b_3)>0$. Nonnegative real arguments are immediate.
+
+By conjugation take $u=se^{i\theta}$ with $0<s\le1$, $0<\theta<\pi$ and put $c=-\cos\theta$. If $c\le1/3$, each unit root $\xi$ of $1+bu+u^2$ satisfies $|u-\xi|^2=(1-s)^2+s|e^{i\theta}-\xi|^2$. Multiplying the two distance bounds and applying (5) gives
+\[
+|1+bu+u^2|\ge s|b-2c|\ge s\bigl(\sqrt2-2/3\bigr)>s\,\frac{\sqrt2/3}{1-\sqrt2/4}\ge\sum_{k\ge3}b_ks^k.
+\]
+If $c>1/3$, take the imaginary part of $F(r_nu)/u$. The quadratic contributes $(s-s^{-1})\sin\theta\le0$. Divide the remaining terms by $b_3s^2\sin\theta$. The cubic and quartic terms together contribute at most
+\[
+-2c+\frac{\sqrt2}{4}\max(0,4c^2-1)\le-2/3
+\]
+by convexity on $[1/3,1]$. Since $|\sin(j\theta)|\le j\sin\theta$, the rest has absolute value at most
+\[
+\sum_{k\ge5}(k-1)b_k/b_3\le\frac{2/5}{1-5\sqrt2/24}<2/3.
+\]
+Indeed $4b_5/b_3\le2/5$ and the ratio of successive nonzero terms is at most $k\sqrt2/((k-1)(k+1))\le5\sqrt2/24$. This makes the imaginary part strictly negative.
+
+For induced forests, excluding every triple means every triple induces a triangle, forcing $K_n$ for $n\ge3$. Both graphs on two vertices attain equality. For general position sets in connected graphs the characterization is \cite[Theorem 2.10]{ullas}. A vertex of degree at least three yields a triangle or three neighbors at mutual distance two. Among paths and cycles, only paths and $C_4$ lack a valid triple, since three nearly equally spaced vertices work on every other cycle.\hfill$\square$
+
+%=====================================================================
+\clearpage
+\section{The effect of admissible triples}
+Theorem~3 also applies to independence polynomials of hypergraphs whose edges have size at least three. This is a bound in terms of the number of vertices. Galvin et al.~\cite{galvin} study zero-free regions in terms of maximum degree. We next quantify how closely an individual family approaches the bound in Theorem~3.
+
+\begin{thm}
+\lab{Theorem 4 (near equality).}For a sequence of families as in Theorem~3 with $n\to\infty$, write
+\[
+\mu=\min_{F(z)=0}|z|,\qquad \Delta=\mu/r_n-1,\qquad \tau=a_3\Big/\binom n3.
+\]
+Then $\Delta\to0$ if and only if $\tau\to0$. In that regime the two nearest zeros are a simple conjugate pair with $nz\to-1\pm i$, and
+\begin{equation}
+\Delta=\frac{2a_3}{n(n-1)^2}+O(\tau^{4/3}).
+\end{equation}
+\end{thm}
+
+\lab{Proof.}Use the coefficients of \S3, setting $b_k=0$ for $k>n$. If $\Delta\to0$ but $\tau$ stays bounded below on a subsequence, so does $b_3$. Since $b_k\le b^k/k!\le2^k/k!$, we can extract a subsequence converging coefficientwise and locally uniformly, with the scaled nearest zeros tending to a point of the unit circle. The limiting function would vanish there. Yet (5), the strict bound on $b+b_3$ and the two angular estimates in \S3 hold in the limit with $b=\sqrt2$ and $b_3>0$. They exclude every such zero.
+
+Conversely suppose $\tau\to0$. The discrete Loomis--Whitney inequality \cite{lw} gives
+\[
+24a_4\le(6a_3)^{4/3}.
+\]
+Indeed, order the elements of each admissible four-set in all ways. Deleting any coordinate yields at most $6a_3$ ordered triples. Equivalently, bound the indicator of the ordered four-tuples by the product of the four triple indicators. Sum one coordinate at a time, applying H\"older with exponents $3,3,3$ to the three factors depending on that coordinate. This gives the claimed product of four cube roots.
+
+It follows that $b_4=O(b_3^{4/3})$. By (5), uniformly on $|u|\le2$,
+\[
+F(r_nu)=1+bu+u^2+b_3u^3+O(b_3^{4/3}).
+\]
+The quadratic roots $\xi,\bar\xi$ are uniformly separated and have modulus one. Rouch\'e on $|u|=2$ and on small fixed circles about these roots gives just two zeros inside $|u|<2$, one near each. Factoring the quadratic first gives $u-\xi=O(b_3)$. Substitution then yields
+\[
+u=\xi-\frac{b_3\xi^3}{2\xi+b}+O(b_3^{4/3}).
+\]
+Now $\Re(-\xi^2/(2\xi+b))=b/2$ and $b_3=O(\tau)$. Thus $|u|-1=bb_3/2+O(\tau^{4/3})$, which is (6). Since $b\to\sqrt2$, multiplying by $b$ gives $nz\to-1\pm i$.\hfill$\square$
+
+\head{The two constructions}
+With $H=\lfloor\rho^{m-1}\rfloor$ and $w,\rho$ fixed, both orders are $n=H+O_w(m)$. Equations (1) and (2) give $a_3=\binom m2HL+O_w(m^3)$ with $L=w^2$ for the join and $L=w(w+1)$ for the comb. Hence
+\[
+\Delta\sim Lm^2/H^2,\qquad Hz\longrightarrow-1\pm i
+\]
+for the nearest pair. The count in \S5 shows that all other roots stay away from zero.
+
+%=====================================================================
+\clearpage
+\section{The complete root distribution}
+Retain $p=m-1$, $H=\lfloor\rho^p\rfloor$ and $Z(s)=(s-1)/w$, with fixed $w\ge2$ and $\rho>1$. For $|s|>1$ define $B(s)$ as the solution with $|q|>1$ of
+\[
+s=P(q)/q=a(q+q^{-1})+1/w.
+\]
+The two solutions are reciprocal. On $|q|=1$ the right side belongs to $[-1,1]$, so $B$ is well defined, holomorphic and injective. Moreover $|B(s)|>|s|$ by $|P(q)|<|q|^2$ for $|q|>1$.
+
+\begin{thm}
+\lab{Theorem 5 (all roots).}For large $m$, both polynomials have two roots with $Hz\to-1\pm i$. For each $Q\in\Q_p$, each row below gives a zero of the indicated polynomial, at
+\begin{equation}
+z=\phi\bigl(Q\exp\bigl(\Log R(Q)/p\bigr)\bigr)+O(p^{-2}).
+\end{equation}
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+Polynomial and group & $\phi(s)$ & $R(s)$\\
+\midrule
+$\Psi_T$ on the inner circle & $Z(s)$ & $(1-1/s)/(2y)$\\
+$A_J$ on the inner circle & $Z(s)$ & $(1-1/s)/(2w)$\\
+$A_J$ on the outer curve & $Z(B(s))$ & $Z(B(s))/s$\\
+\bottomrule
+\end{tabular}
+\end{center}
+These are all the roots, and they are simple. For even $m$, the comb has exactly one real root and the join has two. For odd $m$, neither polynomial has a real root.
+\end{thm}
+
+\begin{center}
+\begin{tikzpicture}[x=1.05cm,y=1.05cm]
+\draw[ax] (-1.75,0) -- (0.75,0); \draw[ax] (0,-1.15) -- (0,1.15);
+\draw[lim] (-0.5,0) circle (1);
+\input{figures/join-inner.tex}
+\node[slate,font=\scriptsize] at (-0.12,-0.14) {0};
+\node[below] at (-0.5,-1.2) {\small\sffamily\color{navy}Inner circle};
+\end{tikzpicture}\hspace{1.6cm}%
+\begin{tikzpicture}[x=1.05cm,y=1.05cm]
+\draw[ax] (-1.75,0) -- (0.75,0); \draw[ax] (0,-1.15) -- (0,1.15);
+\input{figures/outer-curve.tex}
+\input{figures/join-outer.tex}
+\node[slate,font=\scriptsize] at (0.12,-0.14) {0};
+\node[below] at (-0.5,-1.2) {\small\sffamily\color{navy}Outer curve};
+\end{tikzpicture}
+\end{center}
+\vspace{-0.4em}
+\figcap{2}{The join with $m=42$, $w=\rho=2$. Each panel shows 41 computed zeros and the corresponding limiting curve in the $z$-plane. The right panel uses one quarter of the magnification on the left. The two near-zero roots are omitted. The real roots are near $-1.47655$ and $-5.54886$.}
+
+\lab{Proof.}Theorem~4 gives the nearest pair. Equation (4) and Lemma~2 give both inner rows. For the outer row take $q=B(s)$, $z=Z(q)$. By (1),
+\[
+\frac{A_J(z)}{Hq^m}=z+\frac{s^m}{H}+\frac{(H-1)z^2}{2q^m}=z+s(s/\rho)^p+O_M(p^{-1}).
+\]
+Indeed $|B(s)|$ stays uniformly above $\rho$ in the shrinking band, so the last term in the middle expression decays exponentially. The quotient $Z(B(s))/s$ avoids the negative real axis. For nonreal $s$, $B(s)$ and $s$ have imaginary parts of the same sign by the reciprocal equation. For real $|s|>1$ the quotient is positive. Lemma~2 now gives (7).
+
+The limiting curves are disjoint since $|B(s)|>|s|$, and both avoid zero. We have found $p+2=m+1$ zeros of (2) and $2p+2=2m$ of (1), their full degrees. Both maps $\phi$ are injective and commute with conjugation. In each row the only possible real index is $Q=-\rho$, present exactly when $p$ is odd.\hfill$\square$
+
+%=====================================================================
+\clearpage
+\section{The farthest general position root}
+For a tree $T$ write $M(T)=\max\{|z|:\Psi_T(z)=0\}$. We now allow every tree of the given order.
+
+\begin{thm}
+\lab{Theorem 6 (outer radius for trees).}For each $n\ge2$ a unique tree up to isomorphism maximizes $M(T)$. For $n=2,3$ it is the path. For $4\le n\le8$ it has three arms of lengths $1,1,n-3$. For $n\ge9$ it is the \textbf{double comet} obtained by attaching two leaves to each end of a path on $n-4$ vertices. The farthest root of the maximizer is real and negative for $n\ge4$, and the maximum modulus is asymptotic to $(1+1/\sqrt2)n$.
+\end{thm}
+
+\begin{center}
+\begin{tikzpicture}[x=0.6cm,y=0.6cm]
+\draw[navy,line width=0.9pt] (-0.8,0.6) -- (0,0) -- (-0.8,-0.6) (0,0) -- (5,0);
+\node[nv] at (-0.8,0.6) {}; \node[nv] at (-0.8,-0.6) {};
+\foreach \x in {1,...,5} \node[nv] at (\x,0) {};
+\node[ov] at (0,0) {};
+\node at (2,-1.1) {\small\sffamily\color{navy}8 vertices};
+\end{tikzpicture}\hspace{2.2cm}%
+\begin{tikzpicture}[x=0.6cm,y=0.6cm]
+\draw[navy,line width=0.9pt] (-0.8,0.6) -- (0,0) -- (-0.8,-0.6) (0,0) -- (8,0) (8.8,0.6) -- (8,0) -- (8.8,-0.6);
+\foreach \p in {(-0.8,0.6),(-0.8,-0.6),(8.8,0.6),(8.8,-0.6)} \node[nv] at \p {};
+\foreach \x in {1,...,7} \node[nv] at (\x,0) {};
+\node[ov] at (0,0) {}; \node[ov] at (8,0) {};
+\node at (4,-1.1) {\small\sffamily\color{navy}13 vertices};
+\end{tikzpicture}
+\end{center}
+
+Write $\Psi_T(z)=\sum a_kz^k$ and let $d$ be the number of leaves. If $S$ is a general position set of size $k\ge2$, all other members lie in a single direction from each $v\in S$. Cut the first edge in that direction and let $U_v$ be the component containing $v$. These components are disjoint since the cuts for $v,w$ face each other along their path. Each contains a leaf of $T$. The leaves themselves are in general position, so $\deg\Psi_T=d$.
+
+\lab{Counting lemma.}If $d\ge5$, then $a_k\le(n-1)a_{k+1}$ for $0\le k<d$.
+
+For $3\le k<d$ encode $S$ by a general position set of size $k+1$ and one edge. Fix a vertex order to break ties. If a leaf lies outside all $U_v$, add it and record its incident edge. Each old vertex still sees all others in one direction. The edge identifies the added leaf.
+
+Otherwise choose $U_v$ with at least two leaves. Replace $v$ by two of them and record its cut edge. All other old vertices see the new leaves in the direction of $v$. Each side has at least two leaves, so the edge is internal. The $U_v$ side contains exactly two selected vertices, both leaves of $T$. If both sides fit that description then $k=3$ and the enlarged set consists of four leaves. The two unchanged leaves had singleton outward components. Since all leaves were covered, their side has exactly two leaves of $T$. The replaced side has $d-2>2$ and is identifiable. Restore its cut endpoint in place of the selected pair. This proves injectivity.
+
+The ratios for $k=0,1$ are immediate. For $k=2$ group the components at a branch vertex into three nonempty groups. Choosing one vertex per group gives at least $n-3$ triples, since the group sizes sum to $n-1$. Thus $\binom n2\le(n-1)a_3$ for $n\ge6$.\hfill$\square$
+
+\lab{Proof of Theorem 6 for \boldmath$n\ge11$.}By Enestr\"om--Kakeya, every root has modulus at most the largest ratio $a_k/a_{k+1}$ with $k<d$. Indeed, scaling by this maximum makes the coefficients nondecreasing, and multiplication by $1-z$ lets the leading term dominate outside the unit disk. Set $R=(3n-11)/2\ge n$. We show that every tree other than the double comet has all these ratios at most $R$.
+
+Since $a_0=1$, $a_1=n$ and $a_2=\binom n2$, the first two ratios are $1/n$ and $2/(n-1)$. A path has $d=2$, so nothing else remains. Every other tree has a branch vertex, and the step $k=2$ of the lemma gives $a_3\ge n-3$. Hence
+\[
+\frac{a_2}{a_3}\le\frac{n(n-1)}{2(n-3)}\le\frac{3n-11}{2},
+\]
+since the second inequality is equivalent to $2n^2-19n+33\ge0$, which holds for $n\ge8$. This settles trees with three leaves. For $d\ge5$ the lemma bounds every ratio by $n-1<R$.
+
+Four leaves force one degree-four vertex or two degree-three vertices. Let $p_1,\dots,p_4$ be the arm lengths, $D=\prod_ip_i$ and $h=n-1-\sum_ip_i$ the hub distance, zero for a single hub. Pair the first two arms at one hub. Then
+\[
+a_4=D,\qquad a_3/D=\sum_i1/p_i+h\bigl(1/(p_1p_2)+1/(p_3p_4)\bigr).
+\]
+A triple uses three arms or both arms at one end and one of $h$ vertices toward the other hub. Suppose some $p_i\ge2$. Then $\sum_i1/p_i\le7/2$. The pair containing that arm contributes at most $1/2$, so $1/(p_1p_2)+1/(p_3p_4)\le3/2$. Finally $\sum_ip_i\ge5$, so $h\le n-6$. Together these give
+\[
+a_3/a_4\le7/2+3(n-6)/2=R.
+\]
+Otherwise all arms have length one, and for $n\ge6$ the tree is the double comet with polynomial
+\begin{equation}
+D_n(z)=z^4+(2n-6)z^3+\tbinom n2z^2+nz+1.
+\end{equation}
+Since $2n-6-R=(n-1)/2\ge\binom n2/R$, we have $D_n(-R)<0$. There is a root left of $-R$, proving strict extremality. Moreover $n^{-4}D_n(nx)\to x^2(x^2+2x+1/2)$, which gives the asymptotic by continuity of roots. We verify uniqueness of the exterior root below.
+
+%=====================================================================
+\section{The finite cases and scope}
+\lab{Completion of Theorem 6.}Only the path occurs for $n=2,3$. For $4\le n\le8$ the candidate has $W=1+nz+\binom n2z^2+(n-3)z^3$, since a triple uses one vertex per arm. For $n\ge9$ put $W=D_n$ as in (8). In each column $(-1)^{\deg W}W(-R)<0$, giving a root left of $-R$.
+\begin{center}
+\begin{tabular}{l*{7}{c}}
+\toprule
+$n$ & 4 & 5 & 6 & 7 & 8 & 9 & 10\\
+$R$ & 5 & 4 & 4 & $9/2$ & $21/4$ & 7 & 9\\
+Other trees with all roots inside $|z|<R$ & 1 & 2 & 5 & 10 & 22 & 46 & 105\\
+\bottomrule
+\end{tabular}
+\end{center}
+The script \texttt{verify.py}, supplied with this note, checks all 198 trees by integer arithmetic. Starting with one vertex, it adds a leaf at every possible vertex. This is exhaustive by leaf deletion. Encode a rooted tree by the sorted tuple of its children's encodings and minimize over roots to remove isomorphic copies. Test subsets by distance equalities on triples.
+
+For each competitor clear denominators in $f(z)=\Psi_T(Rz)$. With constant and leading coefficients $a,b$ and degree $j>0$, check $|a|<|b|$ and replace $f$ by $(bf-az^jf(1/z))/z$ until constant. If the reduced polynomial has all roots in the open unit disk, $f$ has no unit-circle zero, as such a zero would persist by conjugation. There $|bf|>|az^jf(1/z)|$, so Rouch\'e puts all roots of $f$ inside too.
+
+For every $n\ge4$, divide $W$ by $z^{\deg W-1}$. On $|z|>R$ the inverse powers together have Lipschitz constant at most
+\[
+n/R^2+2/R^3<n-3\ \ \text{(cubic)},\qquad \tbinom n2/R^2+2n/R^3+3/R^4<1\ \ \text{(quartic)}.
+\]
+Factor differences of inverse powers and use the table or $R\ge n$ for $n\ge11$. Both bounds are below the respective linear coefficients, so two distinct exterior zeros are impossible.\hfill$\square$
+
+\lab{Scope.}For $t\ge4$ take a complete $t$-partite graph with one part of size $t+1$ and the rest of size four. General position sets lie in one part or take at most one vertex per part \cite[Theorem 3.1]{rather}. Thus $\Psi$ is monic of degree $t+1$ with $a_t\ge(t+1)4^{t-1}$. The sum of its roots forces a modulus at least $4^{t-1}$ on $5t-3$ vertices. The extremal problem for $A_G$ in \cite[Question 3.7]{bbp} is separate.
+
+\lab{Verification.}Only the finite tree comparison uses computation in the proof. The same script also checks (1) on 24 joins by testing all 150,240 vertex subsets, and (2) on 59 combs with up to 24 vertices. With the option \texttt{-{}-extended} it compares every tree through 16 vertices and confirms the maximizers of Theorem~6. The script, its output and the \LaTeX{} source are at \url{https://github.com/luckyseoul/graph-zeros} and are archived with this note at \href{https://doi.org/10.5281/zenodo.25138612}{10.5281/zenodo.25138612}.
+
+\renewcommand{\refname}{\color{navy}\sffamily References}
+{\small
+\begin{thebibliography}{10}\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}
+\bibitem{bbp} C.~Barton, J.~I. Brown and D.~A. Pike, Acyclic polynomials of graphs. \emph{Australas. J. Combin.} 82 (2022), 146--181. Preprint \href{https://doi.org/10.48550/arXiv.2011.01735}{10.48550/arXiv.2011.01735}.
+\bibitem{he} Z.~He, Complex and real density of acyclic graph roots. Zenodo preprint, 10 December 2026. \href{https://doi.org/10.5281/zenodo.25030502}{10.5281/zenodo.25030502}.
+\bibitem{iksr} V.~Ir\v{s}i\v{c}, S.~Klav\v{z}ar, G.~Rus and J.~Tuite, General position polynomials. \emph{Results Math.} 79 (2024), 110. \href{https://doi.org/10.1007/s00025-024-02133-3}{10.1007/s00025-024-02133-3}.
+\bibitem{rather} B.~A. Rather, Explicit formulas and unimodality phenomena for general position polynomials. \href{https://arxiv.org/abs/2603.06930v3}{arXiv:2603.06930v3} (2026). \href{https://doi.org/10.48550/arXiv.2603.06930}{10.48550/arXiv.2603.06930}.
+\bibitem{tru} trureturing (Omega Institute), Rather's real-rootedness question for general position polynomials. Online proof record with Lean formalization, source commit d89d310, accessed 12 December 2026. \url{https://www.trureturing.org/research/rather-2026-general-position-real-rooted-complete/}.
+\bibitem{bkw} S.~Beraha, J.~Kahane and N.~J. Weiss, Limits of zeroes of recursively defined polynomials. \emph{Proc. Natl. Acad. Sci. USA} 72 (1975), 4209. \href{https://doi.org/10.1073/pnas.72.11.4209}{10.1073/pnas.72.11.4209}.
+\bibitem{sokal} A.~D. Sokal, Chromatic roots are dense in the whole complex plane. \emph{Combin. Probab. Comput.} 13 (2004), 221--261. \href{https://doi.org/10.1017/S0963548303006023}{10.1017/S0963548303006023}.
+\bibitem{ullas} S.~V. Ullas Chandran and G.~Jaya Parthasarathy, The geodesic irredundant sets in graphs. \emph{Int. J. Math. Combin.} 4 (2016), 135--143. Archive \href{https://doi.org/10.5281/zenodo.826833}{10.5281/zenodo.826833}.
+\bibitem{galvin} D.~Galvin, G.~McKinley, W.~Perkins, M.~Sarantis and P.~Tetali, On the zeroes of hypergraph independence polynomials. \emph{Combin. Probab. Comput.} 33 (2024), 65--84. \href{https://doi.org/10.1017/S0963548323000330}{10.1017/S0963548323000330}.
+\bibitem{lw} L.~H. Loomis and H.~Whitney, An inequality related to the isoperimetric inequality. \emph{Bull. Amer. Math. Soc.} 55 (1949), 961--962. \href{https://doi.org/10.1090/S0002-9904-1949-09320-5}{10.1090/S0002-9904-1949-09320-5}.
+\end{thebibliography}
+}
+
+\vspace{0.6em}
+{\small\color{slate} This manuscript and its verification code were prepared with AI assistance. Independent review is pending.\par}
+
+\end{document}

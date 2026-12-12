@@ -1,0 +1,14 @@
+05dead8e3a2e33adcd2636ee443cf2e1facd9c633ee4157bef4019dc311ff1a2  ./.gitignore
+22c15c2514550b321568e63afbbd6ca0c0d539782be127d39823baf4d3761845  ./README.md
+16ac2af87b5d418fc4c293d5badeb38e62831a419cd9b64e9d662b52c4d1f137  ./code/make_figdata.py
+a249398bfe918b2321e5261c8a6b2f2021446417db0646f18a9e9fceff329dcf  ./code/verify-output-extended.txt
+0cfcc4abecbf7f740833f48e82cb6ee7b4fe6a485d6afaeca7bce2b3d71be3c7  ./code/verify-output.txt
+e836130abf2757603af59d5d720722beedfdfe0067656e5fb8c235b0cd3835bd  ./code/verify.py
+eaa92247a9c48588a1ed6ee2a29955de6af38f6a8d9bd0aa64ddf7181615d9cc  ./paper/figures/comb10.tex
+c2e79184122938d2a5a432b4e6b40c709dc347d809fd9d5bd3e62c7ccf22b36f  ./paper/figures/comb22.tex
+413267ea50fd6d5fb4d110440eca9383423f964f04f6e37deda89d3901424e41  ./paper/figures/comb50.tex
+8033a0e28f00eb00d71beddefc349628eb0dff8daa838b97b50f56b3e4f4d7a7  ./paper/figures/join-inner.tex
+f3b98e610a2ed4d70bd92ba6649e8da03be52ba1dc8d1a8490acfb0c80662dd7  ./paper/figures/join-outer.tex
+06f433fd435ff94ca32660088bdbe876ac11cbbe068e5596c84df351ccb7796f  ./paper/figures/outer-curve.tex
+69247fa2506de3d484d332c31c1d504180a681080886ad2acb3139f48b87aa5c  ./paper/graph-zeros.pdf
+ef1490105681d39c854a2f0b8ae0a51a5a4cb7a28615245d514845fcddbf1cbc  ./paper/graph-zeros.tex
