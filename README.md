@@ -1,6 +1,6 @@
 # Density and Extremal Bounds for Zeros of Graph Polynomials
 
-[Read the research draft](paper/graph-zeros.pdf) · [LaTeX source](paper/graph-zeros.tex) · [Verification script](code/verify.py) · Archived at [10.5281/zenodo.25138612](https://doi.org/10.5281/zenodo.25138612)
+[Read the research draft](paper/graph-zeros.pdf) · [LaTeX source](paper/graph-zeros.tex) · [Verification script](code/verify.py) · Archived at [10.5281/zenodo.25138611](https://doi.org/10.5281/zenodo.25138611)
 
 Two polynomials count vertex sets of a graph. The **acyclic polynomial** counts sets that induce a forest. The **general position polynomial** counts sets in which no three vertices lie on a common shortest path. This note studies where their zeros lie.
 
