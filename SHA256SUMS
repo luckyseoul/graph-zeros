@@ -1,4 +1,5 @@
 05dead8e3a2e33adcd2636ee443cf2e1facd9c633ee4157bef4019dc311ff1a2  ./.gitignore
+fc65688e22c0b870366b6eaddd9e75ae28c18a680ad457f75914e3316ea0bb0d  ./CHANGES.md
 586258d8f1b30f60f0c1a243334a27f9584fd9c4d9cc05aed21f5fbd1bd74fd2  ./README.md
 16ac2af87b5d418fc4c293d5badeb38e62831a419cd9b64e9d662b52c4d1f137  ./code/make_figdata.py
 a249398bfe918b2321e5261c8a6b2f2021446417db0646f18a9e9fceff329dcf  ./code/verify-output-extended.txt
